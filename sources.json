@@ -1,12 +1,12 @@
-﻿[
-  { "name": "王二小", "url": "http://new.王二小放牛娃.top", "priority": 1, "note": "Last-Modified 昨日刚更新 99源" },
-  { "name": "肥猫", "url": "http://肥猫.net/", "priority": 2, "note": "Last-Modified 昨日刚更新" },
+[
+  { "name": "王二小", "url": "http://new.王二小放牛娃.top", "priority": 1, "note": "Last-Modified 每日更新 98源" },
+  { "name": "肥猫", "url": "http://肥猫.net/", "priority": 2, "note": "加密格式 每日更新" },
   { "name": "欧歌", "url": "https://play.iptv365.org/欧歌/api.json", "priority": 3, "note": "106源 2026年10月榜在列" },
   { "name": "老刘备", "url": "https://raw.liucn.cc/box/m.json", "priority": 4, "note": "234源大聚合 2026年10月榜在列" },
-  { "name": "嗷呜", "url": "https://9763.kstore.vip/aowu.json", "priority": 5, "note": "79源 qiqiv策划清单在列" },
-  { "name": "小米", "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/main/json/demo.json", "priority": 6, "note": "GitHub经典爬虫仓官方demo" },
+  { "name": "嗷呜", "url": "https://9763.kstore.vip/aowu.json", "priority": 5, "note": "85源 每日更新" },
+  { "name": "小米", "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/main/json/demo.json", "priority": 6, "note": "GitHub经典爬虫仓官方demo 47源" },
   { "name": "南风", "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json", "priority": 7, "note": "254星/1531提交仓库 lintech加密格式" },
   { "name": "天天开心", "url": "https://raw.githubusercontent.com/tmoom/ttkx/main/t.json", "priority": 8, "note": "天天开心GitHub镜像 37KB" },
   { "name": "老刘备用", "url": "https://raw.githubusercontent.com/liu673cn/box/main/m.json", "priority": 9, "note": "老刘GitHub镜像(与老刘备双通道冗余)" },
-  { "name": "摸鱼儿", "url": "http://我不是.摸鱼儿.top", "priority": 10, "note": "103源 边缘暂被WAF拦(456) 持续监测" }
+  { "name": "宝盒", "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0827.json", "priority": 10, "note": "宝盒经典源 33站(27csp+6CMS直连) 2026-12-04替换原摸鱼儿死源" }
 ]
