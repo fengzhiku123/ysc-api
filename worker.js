@@ -24,6 +24,9 @@ const CUT_KEYWORDS = [
   "听书", "KTV", "电台", "戏曲", "舞曲", "跳舞", "音乐", "短剧", "漫短", "漫剧",
   "体育", "WWE", "课堂", "教育", "歌曲", "合集", "Alist", "AList", "WebDav",
   "WebDAV", "115", "Emby", "DIY",
+  // 2026-12-04 机主反馈: 只需要电剧+电影, 追加非影视类黑名单
+  "儿歌", "少儿", "启蒙", "知识", "学科", "考试", "绘本", "折纸", "围棋", "象棋",
+  "直播", "动漫", "漫展", "纪录片",
 ];
 // 2) 功能频道白名单(key匹配, 无条件保留): 配置中心/我的网盘是配置夸克百度等网盘账号的地方
 const KEEP_KEYS = ["Wexconfig", "MyPan"];
@@ -31,6 +34,17 @@ const KEEP_KEYS = ["Wexconfig", "MyPan"];
 const KEEP_4K = ["花卷", "玩偶", "原盘", "蜗牛", "盘库"];
 // 3) 盘搜/聚合搜索类只留这两个
 const KEEP_SEARCH = ["盘搜", "卡卡"];
+
+// 4) 2026-12-04 追加: CMS直连影剧站(标准苹果CMS采集接口, 无需爬虫, 影视库大、搜索覆盖强)
+//    家宽实测可用(延迟约1.2~2.3s, 热门新剧均可搜到), 追加到精简版末尾补充搜索覆盖
+//    注: KEEP_SEARCH 里不含它们; 天涯/量子/非凡/暴风/索尼实测超时不入列
+const EXTRA_CMS_SITES = [
+  { key: "gszy", name: "🎬光速┃影视库", type: 1, api: "https://api.guangsuapi.com/api.php/provide/vod/", searchable: 1, quickSearch: 1, filterable: 1 },
+  { key: "hnzy", name: "🎬红牛┃影视库", type: 1, api: "https://www.hongniuzy2.com/api.php/provide/vod/", searchable: 1, quickSearch: 1, filterable: 1 },
+  { key: "jyzy", name: "🎬金鹰┃影视库", type: 1, api: "https://jinyingzy.com/api.php/provide/vod/", searchable: 1, quickSearch: 1, filterable: 1 },
+  { key: "zy360", name: "🎬360┃影视库", type: 1, api: "https://360zy5.com/api.php/provide/vod/", searchable: 1, quickSearch: 1, filterable: 1 },
+  { key: "mtzy", name: "🎬茅台┃影视库", type: 1, api: "https://caiji.maotaizy.cc/api.php/provide/vod/", searchable: 1, quickSearch: 1, filterable: 1 },
+];
 
 // 剥掉前导 // 注释行(本生态常见格式), 返回干净JSON文本
 function stripCommentLines(text) {
@@ -82,6 +96,10 @@ function slimConfig(text) {
       }
       return true;
     });
+    // 追加 CMS 直连影剧站(补充搜索覆盖, 2026-12-04), 再统一做key规范化
+    if (Array.isArray(EXTRA_CMS_SITES) && EXTRA_CMS_SITES.length) {
+      sites.push(...EXTRA_CMS_SITES.map((s) => ({ ...s })));
+    }
     // 兼容修复: 站点key规范化+唯一化(FongMi底座如webtv按key索引, 特殊字符/重复导致加载失败)
     cfg.sites = normalizeSiteKeys(sites);
     // 提速: 剔除境外DoH(国内不可达, 拖慢域名解析)
