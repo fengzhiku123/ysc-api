@@ -35,6 +35,16 @@ const KEEP_4K = ["花卷", "玩偶", "原盘", "蜗牛", "盘库"];
 // 3) 盘搜/聚合搜索类只留这两个
 const KEEP_SEARCH = ["盘搜", "卡卡"];
 
+// 3b) 2026-12-10 机主反馈: 秒播系列里低画质/冗余小站剔除(只追超清)
+//     AppV7系6站共用同一爬虫(csp_WexAppV7Guard), 只留主力"大师兄";
+//     咕噜/贱片/橘汁为冷门小站画质参差。名称短词+key子串 双保险(上游改名/改key时互补)
+const CUT_LOW_QUALITY = [
+  "咕噜", "贱片", "橘汁", "粉猪", "追剧", "柚子", "太奇", "黄人",
+];
+const CUT_LOW_QUALITY_KEYS = [
+  "粉猪追剧", "追剧达人", "小柚子", "蒙太奇", "小黄人",
+];
+
 // 4) 2026-12-04 追加: CMS直连影剧站(标准苹果CMS采集接口, 无需爬虫, 影视库大、搜索覆盖强)
 //    家宽实测可用(延迟约1.2~2.3s, 热门新剧均可搜到), 追加到精简版末尾补充搜索覆盖
 //    注: KEEP_SEARCH 里不含它们; 天涯/量子/非凡/暴风/索尼实测超时不入列
@@ -88,6 +98,9 @@ function slimConfig(text) {
       if (/douban/i.test(key)) { if (seenDouban) return false; seenDouban = true; return true; }
       // 黑名单
       for (const kw of CUT_KEYWORDS) if (name.includes(kw)) return false;
+      // 低画质/冗余小站剔除(2026-12-10, 只追超清): 名称或key命中即剔
+      if (CUT_LOW_QUALITY.some((k) => name.includes(k)) ||
+          CUT_LOW_QUALITY_KEYS.some((k) => key.includes(k))) return false;
       // 4K类白名单
       if (name.includes("4K") && !KEEP_4K.some((k) => name.includes(k))) return false;
       // 盘搜类白名单
