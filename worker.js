@@ -325,11 +325,22 @@ export default {
       if (!cfg) {
         return jres({ error: "所有源暂时不可用, 请稍后重试; 可访问 /status 查看详情, 或用 /s/0~/s/9 直连各源" }, 503);
       }
-      // /full 输出完整版(同样做key规范化+唯一化, 保证FongMi底座兼容); 其余(/ 等)输出精简版(加载快)
+      // /full 输出完整版(key规范化+唯一化保FongMi兼容; 2026-12-18 起同样剔除机主不要的类目:
+      // 短剧/漫剧/教育/课堂等黑名单与低质小站, 不再"忠实原版"——机主明确这些类目全部不要);
+      // 其余(/ 等)输出精简版(加载快, 还叠加4K/盘搜白名单瘦身)
       const fullOut = () => {
         try {
           const cfg = JSON.parse(stripCommentLines(cfg0));
-          if (Array.isArray(cfg.sites)) cfg.sites = normalizeSiteKeys(cfg.sites);
+          if (Array.isArray(cfg.sites)) {
+            cfg.sites = normalizeSiteKeys(cfg.sites.filter((s) => {
+              const name = String(s.name || ""), key = String(s.key || "");
+              if (KEEP_KEYS.includes(key)) return true; // 功能频道白名单
+              for (const kw of CUT_KEYWORDS) if (name.includes(kw)) return false;
+              if (CUT_LOW_QUALITY.some((k) => name.includes(k)) ||
+                  CUT_LOW_QUALITY_KEYS.some((k) => key.includes(k))) return false;
+              return true;
+            }));
+          }
           return raw(JSON.stringify(cfg));
         } catch (e) { return raw(cfg0); }
       };
